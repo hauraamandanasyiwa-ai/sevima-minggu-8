@@ -54,7 +54,7 @@ sequenceDiagram
     API-->>Admin: HTTP 200 OK (atau HTTP 409 jika bentrok/kapasitas penuh)
 ```
 
-## Catatan Arsitektur Kunci untuk Viva
+## Catatan Arsitektur Kunci
 
 1. **Kenapa `COMMIT` sebelum `notify()`?**
    Jika `notify()` dipanggil sebelum `COMMIT` dan kemudian `COMMIT` gagal (mis. constraint DB atau deadlock), mahasiswa dan dosen sudah terlanjur menerima pemberitahuan tentang perubahan jadwal yang tidak pernah terjadi. Dengan Transactional Outbox, perubahan jadwal + invalidasi KRS + baris `notification_outbox` di-commit bersama-sama secara atomik.
